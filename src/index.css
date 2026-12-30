@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ground: #171329;
+  --color-surface: #211B3A;
+  --color-violet: #292044;
+  --color-electric: #35245A;
+  --color-rule: #3D3263;
+  --color-rule-strong: #4D3F7A;
+  --color-ink: #F5F2FF;
+  --color-ink-muted: #C8C0E4;
+  --color-ink-dim: #9B91C2;
+  --color-accent: #FF6B35;
+  --color-accent-hover: #FF8354;
+  --color-signal: #42D9E8;
+}
+
+@layer base {
+  html {
+    background-color: #171329;
+    color: #F5F2FF;
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #171329;
+    color: #F5F2FF;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Subtle architectural grid and animated purple/indigo atmosphere */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 242, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 242, 255, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+@keyframes ambientDriftPrimary {
+  0%, 100% {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8%, 6%, 0) scale(1.14);
+  }
+}
+
+@keyframes ambientDriftSecondary {
+  0%, 100% {
+    transform: translate3d(6%, 5%, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(-8%, -6%, 0) scale(0.94);
+  }
+}
+
+@keyframes gradientPulseShift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes streakSweep {
+  0% {
+    transform: translate3d(-45%, -20%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.52;
+  }
+  80% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(55%, 25%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-ambient-primary {
+  animation: ambientDriftPrimary 22s ease-in-out infinite;
+}
+
+.animate-ambient-secondary {
+  animation: ambientDriftSecondary 28s ease-in-out infinite;
+}
+
+.animate-gradient-shift {
+  animation: gradientPulseShift 18s ease-in-out infinite;
+}
+
+.animate-streak-sweep {
+  animation: streakSweep 18s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-ambient-primary,
+  .animate-ambient-secondary,
+  .animate-gradient-shift,
+  .animate-streak-sweep {
+    animation: none !important;
+  }
+}
+
+/* Custom midnight-purple scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #171329;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3D3263;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF6B35;
+}
